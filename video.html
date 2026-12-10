@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- Garland — v1.1.0 — single file, no external requests, works offline -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garland Video — Video Site Starter (Demo)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f9f9f9; color: #111; }
+  header { background: #fff; padding: 12px 16px; border-bottom: 1px solid #ddd; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; }
+  header h1 { font-size: 20px; margin: 0; }
+  header h1 span { color: #c00; }
+  header input, header select { padding: 8px; font-size: 15px; }
+  header input { flex: 1; min-width: 180px; }
+  .demo { background: #fff3cd; padding: 10px 16px; font-size: 14px; border-bottom: 1px solid #e6c200; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  #playerWrap { background: #000; border-radius: 8px; overflow: hidden; position: relative; }
+  #playerCanvas { display: block; width: 100%; height: 360px; }
+  #liveBadge { display: none; position: absolute; top: 10px; left: 10px; background: #c00; color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: bold; }
+  #viewerCount { display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 4px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  button { padding: 8px 14px; font-size: 15px; cursor: pointer; }
+  #videoTitle { font-size: 20px; margin: 8px 0 4px; }
+  #videoMeta { color: #555; margin: 0 0 12px; }
+  #liveChat { display: none; border: 1px solid #ddd; background: #fff; border-radius: 8px; padding: 10px; margin: 10px 0; max-height: 180px; overflow-y: auto; }
+  #liveChat p { margin: 4px 0; font-size: 14px; }
+  #comments { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 16px 0; }
+  #comments p { margin: 6px 0; font-size: 14px; }
+  #feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; }
+  .card:hover { border-color: #999; }
+  .thumb { height: 90px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 28px; }
+  .card h3 { font-size: 15px; margin: 8px 0 4px; }
+  .card p { font-size: 13px; color: #555; margin: 2px 0; }
+  #status { font-size: 14px; color: #333; min-height: 20px; }
+  #trending, #history { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 16px 0; }
+  #trending ol, #history ul { margin: 8px 0 0; padding-left: 22px; font-size: 14px; }
+  #trending li, #history li { margin: 4px 0; cursor: pointer; }
+  #trending li:hover, #history li:hover { text-decoration: underline; }
+  #history li { cursor: pointer; }
+  .smallBtn { padding: 4px 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>▶</span> Garland Video</h1>
+  <input id="search" type="search" placeholder="Search title, channel, description or playlist…" aria-label="Search demo videos">
+  <button id="clearSearchBtn" type="button" class="smallBtn">Clear search</button>
+  <select id="playlistFilter" aria-label="Filter by playlist">
+    <option value="">All playlists</option>
+    <option>Morning</option>
+    <option>How-To</option>
+    <option>Travel</option>
+  </select>
+  <button id="liveBtn" type="button">Go LIVE (simulated)</button>
+</header>
+<div class="demo"><strong>DEMO ONLY.</strong> Garland Video is an original video-site starter template. It is not YouTube, it contains no YouTube videos and no copyrighted content. The “player” is a canvas animation, and “LIVE” is simulated — no real streaming, no real viewers.</div>
+<main>
+  <div id="playerWrap">
+    <canvas id="playerCanvas" width="960" height="360"></canvas>
+    <div id="liveBadge">● LIVE — SIMULATED</div>
+    <div id="viewerCount">0 watching (simulated)</div>
+  </div>
+  <div class="controls">
+    <button id="playBtn" type="button">▶ Play</button>
+    <button id="pauseBtn" type="button">⏸ Pause</button>
+    <button id="likeBtn" type="button">👍 Like (0)</button>
+    <button id="subBtn" type="button">Subscribe</button>
+  </div>
+  <h2 id="videoTitle">Sunrise Over Coolum Beach</h2>
+  <p id="videoMeta">Coolum Coast Walks · 1,240 views · 4:12 · Morning</p>
+  <p id="status">Ready. Pick a video below, or press Play to start the demo animation.</p>
+
+  <div id="liveChat" aria-label="Simulated live chat"></div>
+
+  <div id="comments">
+    <h3>Comments (demo — canned, stored on this page only)</h3>
+    <p><strong>DemoFan:</strong> Lovely sunrise, thanks for sharing!</p>
+    <p><strong>CoastWalker:</strong> I walk that beach every morning.</p>
+    <input id="commentInput" type="text" placeholder="Add a demo comment…" style="width:70%; padding:8px;">
+    <button id="commentBtn" type="button">Post comment</button>
+  </div>
+
+  <div id="trending">
+    <h3>🔥 Trending — top 5 by views</h3>
+    <ol id="trendingList"></ol>
+  </div>
+
+  <div id="history">
+    <h3>Watch history (demo — stored on this page only)</h3>
+    <ul id="historyList"><li>No videos watched yet — click a video below.</li></ul>
+    <button id="clearHistoryBtn" type="button" class="smallBtn">Clear history</button>
+  </div>
+
+  <h2>Home feed — 20 demo videos</h2>
+  <div id="feed"></div>
+  <p style="color:#555; font-size:14px;">All titles, channels, descriptions, views and durations are made up for this demo. Add your own videos by editing the VIDEOS list in this file — see CHANNELS.md. Open source under the MIT licence — see LICENSE.</p>
+</main>
+<script>
+"use strict";
+// Garland Video — demo only. No network requests, no ads, no tracking,
+// no account, no real video files. The player is a canvas animation.
+var VIDEOS = [
+  { id: 1, title: "Sunrise Over Coolum Beach", channel: "Coolum Coast Walks", views: 1240, duration: "4:12", playlist: "Morning", colour: "#e67e22", letter: "C", description: "A quiet sunrise walk along Coolum Beach at first light." },
+  { id: 2, title: "How to Make Sourdough at Home", channel: "Coolum Bakery", views: 3820, duration: "9:47", playlist: "How-To", colour: "#8e44ad", letter: "B", description: "A simple sourdough recipe with no special equipment needed." },
+  { id: 3, title: "A Slow Walk Through Noosa National Park", channel: "Coolum Coast Walks", views: 915, duration: "12:03", playlist: "Travel", colour: "#27ae60", letter: "N", description: "A slow coastal walk through Noosa National Park." },
+  { id: 4, title: "Fix a Leaky Tap in 5 Minutes", channel: "Fix It Fast", views: 5410, duration: "5:31", playlist: "How-To", colour: "#2980b9", letter: "F", description: "Fix a dripping tap with one spanner and no plumber." },
+  { id: 5, title: "Morning Coffee: Pour-Over Basics", channel: "Coolum Bakery", views: 2075, duration: "6:18", playlist: "Morning", colour: "#795548", letter: "K", description: "Pour-over coffee basics for a better morning cup." },
+  { id: 6, title: "Byron Bay in a Day", channel: "Coast Road Trips", views: 6230, duration: "14:52", playlist: "Travel", colour: "#009688", letter: "Y", description: "A one-day road trip around Byron Bay." },
+  { id: 7, title: "How to Plant a Herb Garden", channel: "Fix It Fast", views: 1480, duration: "8:24", playlist: "How-To", colour: "#689f38", letter: "H", description: "Plant a small herb garden in pots on a balcony." },
+  { id: 8, title: "Sunset Paddle at Maroochy River", channel: "Coast Road Trips", views: 990, duration: "7:09", playlist: "Travel", colour: "#e91e63", letter: "S", description: "A sunset paddle along the Maroochy River." },
+  { id: 9, title: "A Quiet Morning Playlist", channel: "Coolum Coast Walks", views: 3110, duration: "11:11", playlist: "Morning", colour: "#607d8b", letter: "M", description: "Gentle music and quiet morning scenes to start the day." },
+  { id: 10, title: "Golden Hour at Point Cartwright", channel: "Coolum Coast Walks", views: 4280, duration: "6:45", playlist: "Travel", colour: "#f39c12", letter: "P", description: "Golden-hour views from Point Cartwright lookout." },
+  { id: 11, title: "How to Bake Banana Bread", channel: "Coolum Bakery", views: 2940, duration: "8:02", playlist: "How-To", colour: "#a1887f", letter: "N", description: "A moist banana bread recipe using overripe bananas." },
+  { id: 12, title: "Fix a Squeaky Door in 2 Minutes", channel: "Fix It Fast", views: 1875, duration: "3:14", playlist: "How-To", colour: "#5d4037", letter: "D", description: "Silence a squeaky door hinge with one drop of oil." },
+  { id: 13, title: "Rainy Day Drive to Maleny", channel: "Coast Road Trips", views: 3420, duration: "13:27", playlist: "Travel", colour: "#546e7a", letter: "R", description: "A rainy-day drive up to Maleny in the hinterland." },
+  { id: 14, title: "Grow Tomatoes in a Pot", channel: "Sunshine Garden Patch", views: 2210, duration: "7:48", playlist: "How-To", colour: "#43a047", letter: "T", description: "Grow tomatoes in a pot, even with a small space." },
+  { id: 15, title: "Sunrise Yoga on the Sand", channel: "Coolum Coast Walks", views: 5180, duration: "10:05", playlist: "Morning", colour: "#ff7043", letter: "Y", description: "A gentle sunrise yoga session on the sand." },
+  { id: 16, title: "Iced Coffee, Three Ways", channel: "Coolum Bakery", views: 1760, duration: "5:56", playlist: "Morning", colour: "#6d4c41", letter: "I", description: "Three easy iced coffee recipes for hot mornings." },
+  { id: 17, title: "How to Hang a Picture Straight", channel: "Fix It Fast", views: 2630, duration: "4:40", playlist: "How-To", colour: "#37474f", letter: "P", description: "Hang a picture straight the first time, with no extra holes." },
+  { id: 18, title: "A Weekend in Montville", channel: "Coast Road Trips", views: 4890, duration: "15:18", playlist: "Travel", colour: "#7e57c2", letter: "M", description: "A slow weekend in Montville, cafes and mountain views." },
+  { id: 19, title: "Compost for Beginners", channel: "Sunshine Garden Patch", views: 1340, duration: "6:33", playlist: "How-To", colour: "#8d6e63", letter: "C", description: "Start a simple compost heap with kitchen scraps." },
+  { id: 20, title: "Evening Walk at Stumers Creek", channel: "Coolum Coast Walks", views: 2975, duration: "8:51", playlist: "Travel", colour: "#26a69a", letter: "E", description: "An evening walk along Stumers Creek at low tide." }
+];
+var COMMENTS = [
+  { user: "DemoFan", text: "Lovely sunrise, thanks for sharing!" },
+  { user: "CoastWalker", text: "I walk that beach every morning." }
+];
+var LIVE_CHAT_LINES = [
+  "WaveRider: hello from the coast!",
+  "DemoFan: this looks great",
+  "CoastWalker: love the sunrise shot",
+  "SunnySide: watching on my lunch break",
+  "GarlandFan: great demo!"
+];
+var current = VIDEOS[0];
+var history = []; // Watch history, page only — cleared on close, never sent anywhere.
+var likes = 0;
+var subscribed = false;
+var playing = false;
+var live = false;
+var frame = 0;
+var liveTick = 0;
+var viewers = 128;
+var chatIndex = 0;
+
+var canvas = document.getElementById("playerCanvas");
+var ctx = canvas.getContext("2d");
+var feedEl = document.getElementById("feed");
+var titleEl = document.getElementById("videoTitle");
+var metaEl = document.getElementById("videoMeta");
+var statusEl = document.getElementById("status");
+var likeBtn = document.getElementById("likeBtn");
+var subBtn = document.getElementById("subBtn");
+var liveBadge = document.getElementById("liveBadge");
+var viewerCountEl = document.getElementById("viewerCount");
+var liveChatEl = document.getElementById("liveChat");
+var searchEl = document.getElementById("search");
+var playlistEl = document.getElementById("playlistFilter");
+var trendingEl = document.getElementById("trendingList");
+var historyEl = document.getElementById("historyList");
+
+function formatViews(n) { return n.toLocaleString("en-AU") + " views"; }
+function renderFeed() {
+  var q = searchEl.value.trim().toLowerCase();
+  var pl = playlistEl.value;
+  feedEl.innerHTML = "";
+  var shown = 0;
+  VIDEOS.forEach(function (v) {
+    if (q && v.title.toLowerCase().indexOf(q) === -1 && v.channel.toLowerCase().indexOf(q) === -1 &&
+        (v.description || "").toLowerCase().indexOf(q) === -1 && v.playlist.toLowerCase().indexOf(q) === -1) { return; }
+    if (pl && v.playlist !== pl) { return; }
+    shown++;
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = '<div class="thumb" style="background:' + v.colour + '">' + v.letter + '</div>' +
+      "<h3></h3><p></p><p></p><p></p>";
+    card.querySelector("h3").textContent = v.title;
+    card.querySelectorAll("p")[0].textContent = v.channel + " · " + formatViews(v.views);
+    card.querySelectorAll("p")[1].textContent = v.duration + " · " + v.playlist;
+    card.querySelectorAll("p")[2].textContent = v.description || "";
+    card.querySelectorAll("p")[2].style.color = "#333";
+    card.addEventListener("click", function () { selectVideo(v); });
+    feedEl.appendChild(card);
+  });
+  if (shown === 0) {
+    var empty = document.createElement("p");
+    empty.textContent = 'No results for "' + searchEl.value.trim() + '". Try another word, or press Clear search.';
+    feedEl.appendChild(empty);
+    statusEl.textContent = "No results — 0 of 20 demo videos.";
+  } else {
+    statusEl.textContent = shown === VIDEOS.length ? "Showing all 20 demo videos." : "Showing " + shown + " of 20 demo videos.";
+  }
+}
+function renderTrending() {
+  trendingEl.innerHTML = "";
+  var top = VIDEOS.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 5);
+  top.forEach(function (v, i) {
+    var li = document.createElement("li");
+    li.textContent = (i + 1) + ". " + v.title + " — " + v.channel + " · " + formatViews(v.views);
+    li.addEventListener("click", function () { selectVideo(v); });
+    trendingEl.appendChild(li);
+  });
+}
+function renderHistory() {
+  historyEl.innerHTML = "";
+  if (history.length === 0) {
+    var li = document.createElement("li");
+    li.textContent = "No videos watched yet — click a video below.";
+    historyEl.appendChild(li);
+    return;
+  }
+  history.forEach(function (v) {
+    var item = document.createElement("li");
+    item.textContent = v.title + " — " + v.channel;
+    item.addEventListener("click", function () { selectVideo(v); });
+    historyEl.appendChild(item);
+  });
+}
+function selectVideo(v) {
+  current = v;
+  history = history.filter(function (h) { return h.id !== v.id; });
+  history.unshift(v);
+  if (history.length > 10) { history.length = 10; }
+  renderHistory();
+  likes = 0;
+  likeBtn.textContent = "👍 Like (0)";
+  titleEl.textContent = v.title;
+  metaEl.textContent = v.channel + " · " + formatViews(v.views) + " · " + v.duration + " · " + v.playlist;
+  statusEl.textContent = "Now showing: " + v.title + " (demo animation — no real video file).";
+  drawFrame();
+}
+function drawFrame() {
+  var w = canvas.width, h = canvas.height;
+  var grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, current.colour);
+  grad.addColorStop(1, "#111111");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 34px system-ui, sans-serif";
+  ctx.fillText(current.title, 30, 80);
+  ctx.font = "20px system-ui, sans-serif";
+  ctx.fillText(current.channel + "  •  " + current.duration, 30, 120);
+  ctx.fillText(live ? "● LIVE (simulated)" : (playing ? "▶ Playing demo animation" : "⏸ Paused — demo animation"), 30, 160);
+  var x = 30 + ((frame * 3) % (w - 90));
+  ctx.beginPath();
+  ctx.arc(x, 260, 28, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.fillStyle = "#111111";
+  ctx.font = "bold 20px system-ui, sans-serif";
+  ctx.fillText("▶", x - 10, 268);
+}
+function tick() {
+  if (playing) { frame++; drawFrame(); }
+  requestAnimationFrame(tick);
+}
+document.getElementById("playBtn").addEventListener("click", function () {
+  playing = true;
+  statusEl.textContent = "Playing demo animation for: " + current.title;
+  drawFrame();
+});
+document.getElementById("pauseBtn").addEventListener("click", function () {
+  playing = false;
+  statusEl.textContent = "Paused: " + current.title;
+  drawFrame();
+});
+likeBtn.addEventListener("click", function () {
+  likes++;
+  likeBtn.textContent = "👍 Like (" + likes + ")";
+  statusEl.textContent = "Liked (demo only — stored on this page, not sent anywhere).";
+});
+subBtn.addEventListener("click", function () {
+  subscribed = !subscribed;
+  subBtn.textContent = subscribed ? "Subscribed ✓" : "Subscribe";
+  statusEl.textContent = subscribed ? "Subscribed to " + current.channel + " (demo only)." : "Unsubscribed (demo only).";
+});
+document.getElementById("commentBtn").addEventListener("click", function () {
+  var input = document.getElementById("commentInput");
+  var text = input.value.trim();
+  if (!text) { statusEl.textContent = "Type a comment first."; return; }
+  if (text.length > 200) { statusEl.textContent = "Comment is too long — 200 characters max."; return; }
+  var p = document.createElement("p");
+  var strong = document.createElement("strong");
+  strong.textContent = "You: ";
+  p.appendChild(strong);
+  p.appendChild(document.createTextNode(text));
+  document.getElementById("comments").appendChild(p);
+  input.value = "";
+  statusEl.textContent = "Comment posted (demo only — stored on this page).";
+});
+searchEl.addEventListener("input", renderFeed);
+document.getElementById("clearSearchBtn").addEventListener("click", function () {
+  searchEl.value = "";
+  playlistEl.value = "";
+  renderFeed();
+  statusEl.textContent = "Search cleared — showing all 20 demo videos.";
+});
+document.getElementById("clearHistoryBtn").addEventListener("click", function () {
+  history = [];
+  renderHistory();
+  statusEl.textContent = "Watch history cleared (demo only).";
+});
+playlistEl.addEventListener("change", renderFeed);
+document.getElementById("liveBtn").addEventListener("click", function () {
+  live = !live;
+  liveBadge.style.display = live ? "block" : "none";
+  viewerCountEl.style.display = live ? "block" : "none";
+  liveChatEl.style.display = live ? "block" : "none";
+  document.getElementById("liveBtn").textContent = live ? "Stop LIVE (simulated)" : "Go LIVE (simulated)";
+  if (live) {
+    viewers = 128;
+    viewerCountEl.textContent = viewers + " watching (simulated)";
+    liveChatEl.innerHTML = "<p><strong>Simulated live chat — no real viewers.</strong></p>";
+    chatIndex = 0;
+    statusEl.textContent = "Simulated LIVE started. Viewer count and chat are demo data only — no real streaming.";
+  } else {
+    statusEl.textContent = "Simulated LIVE stopped.";
+  }
+  drawFrame();
+});
+// Simulated live updates: viewer count and chat, every 3 seconds, demo only.
+window.setInterval(function () {
+  if (!live) { return; }
+  liveTick++;
+  viewers = 128 + ((liveTick * 7) % 53);
+  viewerCountEl.textContent = viewers + " watching (simulated)";
+  var line = LIVE_CHAT_LINES[chatIndex % LIVE_CHAT_LINES.length];
+  chatIndex++;
+  var p = document.createElement("p");
+  p.textContent = line;
+  liveChatEl.appendChild(p);
+  while (liveChatEl.children.length > 12) { liveChatEl.removeChild(liveChatEl.children[1]); }
+  liveChatEl.scrollTop = liveChatEl.scrollHeight;
+}, 3000);
+renderTrending();
+renderHistory();
+renderFeed();
+drawFrame();
+tick();
+</script>
+</body>
+</html>

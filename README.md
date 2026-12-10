@@ -1,0 +1,76 @@
+# Garland Video — YouTube Clone Starter
+
+**Price: US$49 one-off**
+
+**Open source under the MIT licence** — see `LICENSE` and `OPEN_NETWORK.md`. Buyers can use, change, and share their own version, keeping the copyright and licence notice in place.
+
+A simple video-site starter template, in the style of YouTube — an original template, not YouTube, and not a copy of YouTube's code or branding.
+
+## What it does
+
+- Home feed with **20 made-up demo videos** across **5 demo channels** — title, channel, description, views, duration, playlist
+- **Trending** — top 5 videos by views, clickable
+- **Watch history** — last 10 videos watched, stored on the page only, with a Clear history button
+- A video player area that plays a **demo canvas animation** (no real video files)
+- **Instant search — search for anything** — searches title, channel, description, and playlist as you type, no waiting, no server. If nothing matches it says so, and a **Clear search** button resets the feed
+- **Playlist filter** — Morning / How-To / Travel
+- **Like and Subscribe buttons** — demo only, stored on the page, not sent anywhere
+- **Comments** — canned demo comments, plus you can post your own (page only, 200 characters max)
+- **Simulated LIVE stream mode** — “Go LIVE (simulated)” shows a LIVE badge, a simulated viewer count, and a simulated live chat. See `LIVE_STREAMING.md` for how real live streaming works.
+
+## Speed — quicker response time than YouTube (as a demo)
+
+The demo loads instantly in a browser because it is **one small file, with no external requests, no ads, no tracking, no account sign-in, and no large video files**. Search and play/pause respond instantly, with no artificial delays — there is no `setTimeout` delay anywhere in the code. The only timer is a 3-second `setInterval` that updates the *simulated* live viewer count and chat, which is animation, not a response delay.
+
+**Honest note:** this does **not** mean it is faster than YouTube's actual streaming or catalogue. YouTube streams real video to millions of people — this demo plays a small canvas animation with 20 made-up videos. It is faster *to load as a demo* because it has no ads, no tracking, and no large video files to download.
+
+## What it does NOT do
+
+- It is **not YouTube**, and it does not claim to be YouTube.
+- It includes **no YouTube videos, no copyrighted videos, and no video files at all** — all 20 videos are made-up titles.
+- It has **no streaming catalogue, no recommendations engine, no creator accounts, and no real uploads**.
+- The LIVE mode is **simulated only** — no real streaming, no real viewers, no real chat. See `LIVE_STREAMING.md`.
+- It does **not** beat YouTube on catalogue size, streaming quality, or scale. Its honest advantage is: simple, one file, yours to keep and edit, no account, no subscription, no ads, US$49 once.
+
+## Setup — 5 steps
+
+1. Download and unzip `garland-video.zip`.
+2. Open `video.html` in any modern browser — no install, no server, no account.
+3. Click a video card to select it, then press **Play** to start the demo animation.
+4. Try search, the playlist filter, Like / Subscribe, and posting a demo comment.
+5. Press **Go LIVE (simulated)** to try the simulated live mode, then **Stop LIVE** to end it.
+
+## How to make it yours
+
+- Edit the `VIDEOS` list at the top of the `<script>` in `video.html` to add your own videos — title, channel, views, duration, playlist, colour, letter.
+- See `CHANNELS.md` for the 5 demo channels and how to add your own.
+- See `OPEN_NETWORK.md` for how a buyer could run it as an open network — self-hosting, adding their own videos/channels, and sharing the site.
+- To use **real videos**, connect it to your own video files or a licensed video host — see “How a developer would connect real video” below. Do not upload videos you do not own or have a licence for.
+
+## How a developer would connect real video
+
+1. Replace the canvas player with a `<video>` element pointing at your own hosted video file (MP4/WebM).
+2. Host the files on your own server or a video host you have an account with.
+3. Replace the made-up `VIDEOS` list with your own catalogue, loaded from your own JSON file or API.
+4. Add real accounts, uploads, and comments only with proper moderation, privacy, and copyright handling — that is a much bigger build than this starter.
+
+## How a developer would connect real live streaming
+
+See `LIVE_STREAMING.md` — it covers OBS, RTMP, HLS, and multi-streaming to Twitch, Kick, YouTube Live, Facebook Live and TikTok Live. Real live streaming needs the buyer's own streaming account(s), stream key(s), and bandwidth — none of that is included.
+
+## Limits
+
+- Demo / educational only. Test with the sample data first.
+- No API keys included. No accounts, no hosting, no support beyond this README.
+- No guarantee of sales, income, or results.
+- For the buyer's own business use. Buyers may use it in their own business, but may not resell this pack itself as their own work.
+- WorkCover note: Joel is on WorkCover (Queensland claim S26VD425208). These products are ready-made templates, not a service — no custom work is included.
+
+## Future-proofing (v1.1.0 — Dec 2026)
+
+- **Version:** 1.1.0. Python tools print it with `--version`; HTML products carry it in this README and in a comment at the top of the file.
+- **How to run it:** Open video.html in a browser — no install, works offline. Run the demo first after any change — if the demo works, the product works.
+- **How to update it:** Edit the files in this folder, re-run the demo / checks above, then re-zip the folder. Keep the price and the honest limits in this README the same unless you deliberately change them.
+- **If a platform changes its API:** There is no video-platform API here: the videos are demo cards in a single file. If browsers change, test it in a current Chrome / Firefox / Safari; the code is plain JavaScript with no frameworks or external files.
+- **No API keys included:** No key, token, password or account is included in this product. Any live connection needs the buyer's own key/token, kept in an environment variable or in their own config file — never in the code, and never shared.
+- **What stays working:** The offline demo needs nothing from the internet and no account, so it keeps working even if a platform, a model provider or a browser changes. That is the part to re-test first.

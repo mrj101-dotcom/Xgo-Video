@@ -1,4 +1,4 @@
-# Garland Video — Demo Channels
+# Xgo Video — Demo Channels
 
 All channels and videos are made up for this demo. No real creators, no copyrighted content.
 

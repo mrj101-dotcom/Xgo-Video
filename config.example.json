@@ -1,1 +1,23 @@
-{"default_playlist":"All","demo_mode":true,"live_mode":"simulated","max_comment_length":200,"note":"Demo / educational only. No real videos, no real streaming, no API keys. Replace the demo VIDEOS list in video.html with your own content.","site_name":"Garland Video","theme":"light"}
+{
+  "api": {
+    "twitch_client_id": "",
+    "twitch_helix_base_url": "https://api.twitch.tv/helix",
+    "twitch_oauth_token": "",
+    "youtube_api_key": "",
+    "youtube_data_api_base_url": "https://www.googleapis.com/youtube/v3",
+    "youtube_oauth_token": ""
+  },
+  "default_playlist": "All",
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "live_mode": "preview",
+  "max_comment_length": 200,
+  "note": "Demo / educational only. No real videos, no real streaming, no API keys. Replace the demo VIDEOS list in video.html with your own content.",
+  "site_name": "Xgo Video",
+  "theme": "light",
+  "version": "1.3.2"
+}

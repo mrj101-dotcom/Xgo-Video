@@ -1,4 +1,4 @@
-# Garland Video — Live Streaming Guide
+# Xgo Video — Live Streaming Guide
 
 ## The demo in `video.html` is simulated live only
 

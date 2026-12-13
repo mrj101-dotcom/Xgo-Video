@@ -1,13 +1,13 @@
-# Garland Video — Open Network Guide
+# Xgo Video — Open Network Guide
 
-Garland Video is **open source under the MIT licence** (see `LICENSE`). That means anyone who buys the pack can use it, change it, and share their own version — as long as they keep the copyright and licence notice in it.
+Xgo Video is **open source under the MIT licence** (see `LICENSE`). That means anyone who buys the pack can use it, change it, and share their own version — as long as they keep the copyright and licence notice in it.
 
 ## What "open network, just like YouTube" means here — honestly
 
 This is a **starter template for an open video network**, not YouTube itself:
 
 - **YouTube** is a huge hosted platform: millions of creators, real video files, accounts, recommendations, moderation, and servers all over the world.
-- **Garland Video** is one small file you can host yourself, with 20 made-up demo videos, 5 demo channels, search, Trending, watch history, and a simulated live mode.
+- **Xgo Video** is one small file you can host yourself, with 20 made-up demo videos, 5 demo channels, search, Trending, watch history, and a simulated live mode.
 
 Its honest advantage is openness and ownership: no account, no subscription, no ads, no tracking, and the buyer keeps the files. It does **not** have YouTube's catalogue, scale, streaming quality, or recommendation engine — and no one should sell it as if it does.
 

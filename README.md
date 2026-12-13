@@ -1,4 +1,4 @@
-# Garland Video — YouTube Clone Starter
+# Xgo Video — YouTube Clone Starter
 
 **Price: US$49 one-off**
 
@@ -66,11 +66,36 @@ See `LIVE_STREAMING.md` — it covers OBS, RTMP, HLS, and multi-streaming to Twi
 - For the buyer's own business use. Buyers may use it in their own business, but may not resell this pack itself as their own work.
 - WorkCover note: Joel is on WorkCover (Queensland claim S26VD425208). These products are ready-made templates, not a service — no custom work is included.
 
-## Future-proofing (v1.1.0 — Dec 2026)
+## Google Gemini (1.3.2)
 
-- **Version:** 1.1.0. Python tools print it with `--version`; HTML products carry it in this README and in a comment at the top of the file.
+**What Gemini can do:** Google's Gemini models (for example `gemini-3.8-flash`) understand text, images, audio and video, handle long documents (1,048,576-token context on Gemini 3.8 Flash), and answer fast through the Gemini API. You use your own API key from Google AI Studio — see `API.md` for the exact endpoint, model, and setup.
+
+- **Gemini 3 models (Dec 2026):** default `gemini-3.8-flash` — 1,048,576 token context, 64,000 token output, multimodal text/image/audio/video input, $0.75/$3.75 per 1M tokens intro, rising to $1.50/$7.50 after 31 Dec 2026. Pro option `gemini-3-pro` — $1.25/$5.00 per 1M tokens, 2M context for paid customers. Gemini 3 Flash Preview — $0.50/$3.00, 1M context.
+
+No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
+
+
+**What this product does with it:** Optional upgrade: ask Gemini to draft a title, description, or tags for one of your own videos. Gemini does not supply videos — the site still shows your own content and demo videos.
+
+**Honest limits:** This product does not beat Gemini on raw capability, model size, or scale — Gemini is Google's model, and this starter simply gives you a simple way to use it. Gemini needs internet, your own key, and Google's usage terms (which may include charges). The product still works fully offline without Gemini. Gemini can get things wrong, so check its answers before acting on them. What Xgo offers instead is honest and simple: a one-off price, no subscription, no account needed, and a starter made to help people.
+
+## What's new in v1.3.2 (Dec 2026)
+
+- Gemini upgraded to Gemini 3: default model `gemini-3.8-flash` (1,048,576 token context, 64,000 token output, multimodal text/image/audio/video), pro option `gemini-3-pro`. No Gemini 5 exists as of Dec 2026. Prices and honest limits unchanged.
+
+## Future-proofing (v1.3.0 — Dec 2026)
+
+- **Version:** 1.3.2.
+- **New in 1.3.2:** Google Gemini readiness — see `API.md`; version bump only, no price change. Python tools print it with `--version`; HTML products carry it in this README and in a comment at the top of the file.
+- **New in v1.3.0:** realistic UI (no demo badges or banners), navy/teal/gold theme, Home/Help/Privacy/Settings screens, version badge; honest limits stay in this README and API.md.
 - **How to run it:** Open video.html in a browser — no install, works offline. Run the demo first after any change — if the demo works, the product works.
 - **How to update it:** Edit the files in this folder, re-run the demo / checks above, then re-zip the folder. Keep the price and the honest limits in this README the same unless you deliberately change them.
 - **If a platform changes its API:** There is no video-platform API here: the videos are demo cards in a single file. If browsers change, test it in a current Chrome / Firefox / Safari; the code is plain JavaScript with no frameworks or external files.
 - **No API keys included:** No key, token, password or account is included in this product. Any live connection needs the buyer's own key/token, kept in an environment variable or in their own config file — never in the code, and never shared.
 - **What stays working:** The offline demo needs nothing from the internet and no account, so it keeps working even if a platform, a model provider or a browser changes. That is the part to re-test first.
+
+## New: Watch later
+
+Save videos to a Watch later list from the player controls ("＋ Watch later"), open them from the list, or remove them. Stored on the page only, cleared on close, never sent anywhere. Demo only — no real account, no sync.
+
+**API-ready — works offline as a demo now, connect your own API key to go live.** See `API.md` for the correct API, endpoint, and what you need to supply. No keys are included.

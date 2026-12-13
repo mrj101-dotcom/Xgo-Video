@@ -1,51 +1,62 @@
 <!DOCTYPE html>
-<!-- Garland — v1.1.0 — single file, no external requests, works offline -->
+<!-- Xgo Video — v1.3.2 — single file, no external requests, works offline -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garland Video — Video Site Starter (Demo)</title>
+<title>Xgo Video — Video Site Starter</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f9f9f9; color: #111; }
-  header { background: #fff; padding: 12px 16px; border-bottom: 1px solid #ddd; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; }
-  header h1 { font-size: 20px; margin: 0; }
-  header h1 span { color: #c00; }
-  header input, header select { padding: 8px; font-size: 15px; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f7fb; color: #111; font-size: 18px; line-height: 1.5; }
+  header { background: #0f2a4a; color: #fff; padding: 12px 16px; border-bottom: 4px solid #f5b301; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; }
+  header h1 { font-size: 22px; margin: 0; }
+  header h1 span { color: #f5b301; }
+  .version-chip { display: inline-block; background: #f5b301; color: #111; padding: 2px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; }
+  header input, header select { padding: 10px; font-size: 17px; border-radius: 8px; border: 1px solid #475569; }
   header input { flex: 1; min-width: 180px; }
-  .demo { background: #fff3cd; padding: 10px 16px; font-size: 14px; border-bottom: 1px solid #e6c200; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px 0; max-width: 1100px; margin: 0 auto; }
+  .nav button { background: #0f2a4a; color: #fff; border: 1px solid #14b8a6; border-radius: 20px; }
+  .nav button.active { background: #f5b301; color: #111; border-color: #f5b301; }
+  .screen h2 { font-size: 22px; }
+  .screen h3 { font-size: 19px; margin: 16px 0 6px; }
+  .screen p, .screen li { font-size: 17px; line-height: 1.55; }
+  .settings-row { margin: 14px 0; }
+  .settings-row label { display: block; margin-bottom: 6px; font-size: 17px; }
+  .settings-row select { padding: 10px; font-size: 17px; border-radius: 8px; border: 1px solid #94a3b8; background: #fff; }
   main { max-width: 1100px; margin: 0 auto; padding: 16px; }
   #playerWrap { background: #000; border-radius: 8px; overflow: hidden; position: relative; }
   #playerCanvas { display: block; width: 100%; height: 360px; }
   #liveBadge { display: none; position: absolute; top: 10px; left: 10px; background: #c00; color: #fff; padding: 4px 10px; border-radius: 4px; font-weight: bold; }
   #viewerCount { display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 4px; }
   .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-  button { padding: 8px 14px; font-size: 15px; cursor: pointer; }
-  #videoTitle { font-size: 20px; margin: 8px 0 4px; }
+  button { padding: 10px 16px; font-size: 16px; cursor: pointer; background: #0d9488; color: #fff; border: none; border-radius: 20px; }
+  button:hover { background: #0f766e; }
+  #videoTitle { font-size: 22px; margin: 8px 0 4px; }
   #videoMeta { color: #555; margin: 0 0 12px; }
   #liveChat { display: none; border: 1px solid #ddd; background: #fff; border-radius: 8px; padding: 10px; margin: 10px 0; max-height: 180px; overflow-y: auto; }
-  #liveChat p { margin: 4px 0; font-size: 14px; }
+  #liveChat p { margin: 4px 0; font-size: 15px; }
   #comments { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 16px 0; }
-  #comments p { margin: 6px 0; font-size: 14px; }
+  #comments p { margin: 6px 0; font-size: 15px; }
   #feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
   .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px; cursor: pointer; }
   .card:hover { border-color: #999; }
   .thumb { height: 90px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 28px; }
-  .card h3 { font-size: 15px; margin: 8px 0 4px; }
-  .card p { font-size: 13px; color: #555; margin: 2px 0; }
-  #status { font-size: 14px; color: #333; min-height: 20px; }
-  #trending, #history { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 16px 0; }
-  #trending ol, #history ul { margin: 8px 0 0; padding-left: 22px; font-size: 14px; }
-  #trending li, #history li { margin: 4px 0; cursor: pointer; }
+  .card h3 { font-size: 17px; margin: 8px 0 4px; }
+  .card p { font-size: 15px; color: #555; margin: 2px 0; }
+  #status { font-size: 15px; color: #333; min-height: 20px; }
+  #trending, #history, #watchLater { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 16px 0; }
+  #trending ol, #history ul, #watchLater ul { margin: 8px 0 0; padding-left: 22px; font-size: 16px; }
+  #trending li, #history li, #watchLater li { margin: 4px 0; cursor: pointer; }
   #trending li:hover, #history li:hover { text-decoration: underline; }
-  #history li { cursor: pointer; }
-  .smallBtn { padding: 4px 10px; font-size: 13px; }
+  #history li, #watchLater li { cursor: pointer; }
+  .smallBtn { padding: 6px 12px; font-size: 14px; }
 </style>
 </head>
 <body>
 <header>
-  <h1><span>▶</span> Garland Video</h1>
-  <input id="search" type="search" placeholder="Search title, channel, description or playlist…" aria-label="Search demo videos">
+  <h1><span>▶</span> Xgo Video</h1>
+  <span class="version-chip">v1.3.2 &middot; US$49</span>
+  <input id="search" type="search" placeholder="Search title, channel, description or playlist…" aria-label="Search videos">
   <button id="clearSearchBtn" type="button" class="smallBtn">Clear search</button>
   <select id="playlistFilter" aria-label="Filter by playlist">
     <option value="">All playlists</option>
@@ -53,32 +64,39 @@
     <option>How-To</option>
     <option>Travel</option>
   </select>
-  <button id="liveBtn" type="button">Go LIVE (simulated)</button>
+  <button id="liveBtn" type="button">Live preview</button>
 </header>
-<div class="demo"><strong>DEMO ONLY.</strong> Garland Video is an original video-site starter template. It is not YouTube, it contains no YouTube videos and no copyrighted content. The “player” is a canvas animation, and “LIVE” is simulated — no real streaming, no real viewers.</div>
+<nav class="nav" aria-label="Sections">
+  <button id="nav-home" type="button" class="active">Home</button>
+  <button id="nav-help" type="button">Help</button>
+  <button id="nav-privacy" type="button">Privacy</button>
+  <button id="nav-settings" type="button">Settings</button>
+</nav>
 <main>
+  <section id="screen-home" class="screen">
   <div id="playerWrap">
     <canvas id="playerCanvas" width="960" height="360"></canvas>
-    <div id="liveBadge">● LIVE — SIMULATED</div>
-    <div id="viewerCount">0 watching (simulated)</div>
+    <div id="liveBadge">● LIVE</div>
+    <div id="viewerCount">0 watching</div>
   </div>
   <div class="controls">
     <button id="playBtn" type="button">▶ Play</button>
     <button id="pauseBtn" type="button">⏸ Pause</button>
     <button id="likeBtn" type="button">👍 Like (0)</button>
     <button id="subBtn" type="button">Subscribe</button>
+    <button id="watchLaterBtn" type="button">＋ Watch later</button>
   </div>
   <h2 id="videoTitle">Sunrise Over Coolum Beach</h2>
   <p id="videoMeta">Coolum Coast Walks · 1,240 views · 4:12 · Morning</p>
-  <p id="status">Ready. Pick a video below, or press Play to start the demo animation.</p>
+  <p id="status">Ready. Pick a video below, or press Play to start the preview.</p>
 
-  <div id="liveChat" aria-label="Simulated live chat"></div>
+  <div id="liveChat" aria-label="Live chat"></div>
 
   <div id="comments">
-    <h3>Comments (demo — canned, stored on this page only)</h3>
-    <p><strong>DemoFan:</strong> Lovely sunrise, thanks for sharing!</p>
+    <h3>Comments</h3>
+    <p><strong>BeachFan:</strong> Lovely sunrise, thanks for sharing!</p>
     <p><strong>CoastWalker:</strong> I walk that beach every morning.</p>
-    <input id="commentInput" type="text" placeholder="Add a demo comment…" style="width:70%; padding:8px;">
+    <input id="commentInput" type="text" placeholder="Add a comment…" style="width:70%; padding:8px;">
     <button id="commentBtn" type="button">Post comment</button>
   </div>
 
@@ -88,18 +106,66 @@
   </div>
 
   <div id="history">
-    <h3>Watch history (demo — stored on this page only)</h3>
+    <h3>Watch history</h3>
     <ul id="historyList"><li>No videos watched yet — click a video below.</li></ul>
     <button id="clearHistoryBtn" type="button" class="smallBtn">Clear history</button>
   </div>
 
-  <h2>Home feed — 20 demo videos</h2>
+  <div id="watchLater">
+    <h3>Watch later</h3>
+    <ul id="watchLaterList"><li>No videos saved yet — open a video and press “＋ Watch later”.</li></ul>
+    <button id="clearWatchLaterBtn" type="button" class="smallBtn">Clear watch later</button>
+  </div>
+
+  <h2>Home feed — 20 videos</h2>
   <div id="feed"></div>
-  <p style="color:#555; font-size:14px;">All titles, channels, descriptions, views and durations are made up for this demo. Add your own videos by editing the VIDEOS list in this file — see CHANNELS.md. Open source under the MIT licence — see LICENSE.</p>
+  <p style="color:#555; font-size:15px;">All titles, channels, descriptions, views and durations are sample content. Add your own videos by editing the VIDEOS list in this file — see CHANNELS.md. Open source under the MIT licence — see LICENSE.</p>
+  </section>
+  <section id="screen-help" class="screen" style="display:none">
+    <h2>Help — how to use Xgo Video</h2>
+    <h3>Watching videos</h3>
+    <p>Tap any video card to open it in the player, then press <strong>Play</strong> or <strong>Pause</strong>. The player shows the title, channel, views, length and playlist.</p>
+    <h3>Search &amp; playlists</h3>
+    <p>Use the search box at the top to find videos by title, channel, description or playlist. Use the playlist menu to filter by Morning, How-To or Travel. Press <strong>Clear search</strong> to show everything again.</p>
+    <h3>Like, subscribe &amp; watch later</h3>
+    <p><strong>Like</strong> adds a like to the open video. <strong>Subscribe</strong> follows the channel. <strong>Watch later</strong> saves the video to your list — tap it again to remove it.</p>
+    <h3>Trending &amp; history</h3>
+    <p><strong>Trending</strong> lists the top 5 videos by views. <strong>Watch history</strong> keeps your last 10 videos — tap one to watch it again, or <strong>Clear history</strong> to empty it.</p>
+    <h3>Comments</h3>
+    <p>Type a comment under a video and press <strong>Post comment</strong> (200 characters max).</p>
+    <h3>Live preview</h3>
+    <p>Press <strong>Live preview</strong> at the top to preview a live stream layout, with a viewer count and live chat. Press it again to stop.</p>
+  </section>
+  <section id="screen-privacy" class="screen" style="display:none">
+    <h2>Privacy</h2>
+    <p>Xgo Video needs <strong>no account, no sign-in and no subscription</strong>.</p>
+    <ul>
+      <li><strong>No tracking:</strong> nothing you watch, search, like or comment is sent anywhere.</li>
+      <li><strong>On this device only:</strong> watch history, watch later and comments are kept only on this page, and are cleared when you close it.</li>
+      <li><strong>No ads, no data collection.</strong></li>
+      <li><strong>Works offline:</strong> no internet connection is needed.</li>
+    </ul>
+    <p>To connect real videos or live streaming, a developer would add the buyer’s own API key and account — see README.md and API.md.</p>
+  </section>
+  <section id="screen-settings" class="screen" style="display:none">
+    <h2>Settings</h2>
+    <div class="settings-row">
+      <label for="settingsTextSize">Text size</label>
+      <select id="settingsTextSize">
+        <option value="normal" selected>Normal</option>
+        <option value="large">Large</option>
+      </select>
+    </div>
+    <div class="settings-row">
+      <button id="animationToggle" type="button">Animation: On</button>
+    </div>
+    <h3>About</h3>
+    <p>Xgo Video — Video Site Starter, v1.3.2, US$49 one-off. Open source under the MIT licence — see LICENSE. Single file, works offline, no account needed. See README.md for what you need to connect real videos or live streaming.</p>
+  </section>
 </main>
 <script>
 "use strict";
-// Garland Video — demo only. No network requests, no ads, no tracking,
+// Xgo Video — demo only. No network requests, no ads, no tracking,
 // no account, no real video files. The player is a canvas animation.
 var VIDEOS = [
   { id: 1, title: "Sunrise Over Coolum Beach", channel: "Coolum Coast Walks", views: 1240, duration: "4:12", playlist: "Morning", colour: "#e67e22", letter: "C", description: "A quiet sunrise walk along Coolum Beach at first light." },
@@ -124,18 +190,20 @@ var VIDEOS = [
   { id: 20, title: "Evening Walk at Stumers Creek", channel: "Coolum Coast Walks", views: 2975, duration: "8:51", playlist: "Travel", colour: "#26a69a", letter: "E", description: "An evening walk along Stumers Creek at low tide." }
 ];
 var COMMENTS = [
-  { user: "DemoFan", text: "Lovely sunrise, thanks for sharing!" },
+  { user: "BeachFan", text: "Lovely sunrise, thanks for sharing!" },
   { user: "CoastWalker", text: "I walk that beach every morning." }
 ];
 var LIVE_CHAT_LINES = [
   "WaveRider: hello from the coast!",
-  "DemoFan: this looks great",
+  "BeachFan: this looks great",
   "CoastWalker: love the sunrise shot",
   "SunnySide: watching on my lunch break",
-  "GarlandFan: great demo!"
+  "GarlandFan: great video!"
 ];
+var animationOn = true;
 var current = VIDEOS[0];
 var history = []; // Watch history, page only — cleared on close, never sent anywhere.
+var watchLater = []; // Watch later, page only — cleared on close, never sent anywhere.
 var likes = 0;
 var subscribed = false;
 var playing = false;
@@ -160,6 +228,8 @@ var searchEl = document.getElementById("search");
 var playlistEl = document.getElementById("playlistFilter");
 var trendingEl = document.getElementById("trendingList");
 var historyEl = document.getElementById("historyList");
+var watchLaterEl = document.getElementById("watchLaterList");
+var watchLaterBtn = document.getElementById("watchLaterBtn");
 
 function formatViews(n) { return n.toLocaleString("en-AU") + " views"; }
 function renderFeed() {
@@ -188,9 +258,9 @@ function renderFeed() {
     var empty = document.createElement("p");
     empty.textContent = 'No results for "' + searchEl.value.trim() + '". Try another word, or press Clear search.';
     feedEl.appendChild(empty);
-    statusEl.textContent = "No results — 0 of 20 demo videos.";
+    statusEl.textContent = "No results — 0 of 20 videos.";
   } else {
-    statusEl.textContent = shown === VIDEOS.length ? "Showing all 20 demo videos." : "Showing " + shown + " of 20 demo videos.";
+    statusEl.textContent = shown === VIDEOS.length ? "Showing all 20 videos." : "Showing " + shown + " of 20 videos.";
   }
 }
 function renderTrending() {
@@ -218,17 +288,40 @@ function renderHistory() {
     historyEl.appendChild(item);
   });
 }
+function renderWatchLater() {
+  watchLaterEl.innerHTML = "";
+  if (watchLater.length === 0) {
+    var li = document.createElement("li");
+    li.textContent = "No videos saved yet — open a video and press “＋ Watch later”.";
+    watchLaterEl.appendChild(li);
+  } else {
+    watchLater.forEach(function (v) {
+      var item = document.createElement("li");
+      item.textContent = v.title + " — " + v.channel;
+      item.addEventListener("click", function () { selectVideo(v); });
+      watchLaterEl.appendChild(item);
+    });
+  }
+  watchLaterBtn.textContent = watchLater.some(function (w) { return w.id === current.id; }) ? "✓ Saved — remove" : "＋ Watch later";
+}
+function toggleWatchLater() {
+  var i = watchLater.findIndex(function (w) { return w.id === current.id; });
+  if (i >= 0) { watchLater.splice(i, 1); statusEl.textContent = "Removed from Watch later: " + current.title; }
+  else { watchLater.push(current); statusEl.textContent = "Saved to Watch later: " + current.title; }
+  renderWatchLater();
+}
 function selectVideo(v) {
   current = v;
   history = history.filter(function (h) { return h.id !== v.id; });
   history.unshift(v);
   if (history.length > 10) { history.length = 10; }
   renderHistory();
+  renderWatchLater();
   likes = 0;
   likeBtn.textContent = "👍 Like (0)";
   titleEl.textContent = v.title;
   metaEl.textContent = v.channel + " · " + formatViews(v.views) + " · " + v.duration + " · " + v.playlist;
-  statusEl.textContent = "Now showing: " + v.title + " (demo animation — no real video file).";
+  statusEl.textContent = "Now showing: " + v.title;
   drawFrame();
 }
 function drawFrame() {
@@ -243,7 +336,7 @@ function drawFrame() {
   ctx.fillText(current.title, 30, 80);
   ctx.font = "20px system-ui, sans-serif";
   ctx.fillText(current.channel + "  •  " + current.duration, 30, 120);
-  ctx.fillText(live ? "● LIVE (simulated)" : (playing ? "▶ Playing demo animation" : "⏸ Paused — demo animation"), 30, 160);
+  ctx.fillText(live ? "● LIVE" : (playing ? "▶ Playing" : "⏸ Paused"), 30, 160);
   var x = 30 + ((frame * 3) % (w - 90));
   ctx.beginPath();
   ctx.arc(x, 260, 28, 0, Math.PI * 2);
@@ -254,12 +347,35 @@ function drawFrame() {
   ctx.fillText("▶", x - 10, 268);
 }
 function tick() {
-  if (playing) { frame++; drawFrame(); }
+  if (playing && animationOn) { frame++; drawFrame(); }
   requestAnimationFrame(tick);
 }
+// --- Screens: Home / Help / Privacy / Settings ---
+function showScreen(name) {
+  ["home", "help", "privacy", "settings"].forEach(function (n) {
+    var el = document.getElementById("screen-" + n);
+    if (el) el.style.display = n === name ? "" : "none";
+    var btn = document.getElementById("nav-" + n);
+    if (btn) btn.className = n === name ? "active" : "";
+  });
+}
+["home", "help", "privacy", "settings"].forEach(function (n) {
+  var btn = document.getElementById("nav-" + n);
+  if (btn) btn.addEventListener("click", function () { showScreen(n); });
+});
+var settingsTextSize = document.getElementById("settingsTextSize");
+if (settingsTextSize) settingsTextSize.addEventListener("change", function () {
+  document.body.style.fontSize = settingsTextSize.value === "large" ? "20px" : "18px";
+});
+var animationToggle = document.getElementById("animationToggle");
+if (animationToggle) animationToggle.addEventListener("click", function () {
+  animationOn = !animationOn;
+  animationToggle.textContent = animationOn ? "Animation: On" : "Animation: Off";
+  drawFrame();
+});
 document.getElementById("playBtn").addEventListener("click", function () {
   playing = true;
-  statusEl.textContent = "Playing demo animation for: " + current.title;
+  statusEl.textContent = "Playing: " + current.title;
   drawFrame();
 });
 document.getElementById("pauseBtn").addEventListener("click", function () {
@@ -270,12 +386,12 @@ document.getElementById("pauseBtn").addEventListener("click", function () {
 likeBtn.addEventListener("click", function () {
   likes++;
   likeBtn.textContent = "👍 Like (" + likes + ")";
-  statusEl.textContent = "Liked (demo only — stored on this page, not sent anywhere).";
+  statusEl.textContent = "Liked.";
 });
 subBtn.addEventListener("click", function () {
   subscribed = !subscribed;
   subBtn.textContent = subscribed ? "Subscribed ✓" : "Subscribe";
-  statusEl.textContent = subscribed ? "Subscribed to " + current.channel + " (demo only)." : "Unsubscribed (demo only).";
+  statusEl.textContent = subscribed ? "Subscribed to " + current.channel + "." : "Unsubscribed.";
 });
 document.getElementById("commentBtn").addEventListener("click", function () {
   var input = document.getElementById("commentInput");
@@ -289,19 +405,25 @@ document.getElementById("commentBtn").addEventListener("click", function () {
   p.appendChild(document.createTextNode(text));
   document.getElementById("comments").appendChild(p);
   input.value = "";
-  statusEl.textContent = "Comment posted (demo only — stored on this page).";
+  statusEl.textContent = "Comment posted.";
 });
 searchEl.addEventListener("input", renderFeed);
 document.getElementById("clearSearchBtn").addEventListener("click", function () {
   searchEl.value = "";
   playlistEl.value = "";
   renderFeed();
-  statusEl.textContent = "Search cleared — showing all 20 demo videos.";
+  statusEl.textContent = "Search cleared — showing all 20 videos.";
+});
+watchLaterBtn.addEventListener("click", toggleWatchLater);
+document.getElementById("clearWatchLaterBtn").addEventListener("click", function () {
+  watchLater = [];
+  renderWatchLater();
+  statusEl.textContent = "Watch later cleared.";
 });
 document.getElementById("clearHistoryBtn").addEventListener("click", function () {
   history = [];
   renderHistory();
-  statusEl.textContent = "Watch history cleared (demo only).";
+  statusEl.textContent = "Watch history cleared.";
 });
 playlistEl.addEventListener("change", renderFeed);
 document.getElementById("liveBtn").addEventListener("click", function () {
@@ -309,24 +431,24 @@ document.getElementById("liveBtn").addEventListener("click", function () {
   liveBadge.style.display = live ? "block" : "none";
   viewerCountEl.style.display = live ? "block" : "none";
   liveChatEl.style.display = live ? "block" : "none";
-  document.getElementById("liveBtn").textContent = live ? "Stop LIVE (simulated)" : "Go LIVE (simulated)";
+  document.getElementById("liveBtn").textContent = live ? "Stop live preview" : "Live preview";
   if (live) {
     viewers = 128;
-    viewerCountEl.textContent = viewers + " watching (simulated)";
-    liveChatEl.innerHTML = "<p><strong>Simulated live chat — no real viewers.</strong></p>";
+    viewerCountEl.textContent = viewers + " watching";
+    liveChatEl.innerHTML = "<p><strong>Live chat</strong></p>";
     chatIndex = 0;
-    statusEl.textContent = "Simulated LIVE started. Viewer count and chat are demo data only — no real streaming.";
+    statusEl.textContent = "Live preview started.";
   } else {
-    statusEl.textContent = "Simulated LIVE stopped.";
+    statusEl.textContent = "Live preview stopped.";
   }
   drawFrame();
 });
-// Simulated live updates: viewer count and chat, every 3 seconds, demo only.
+// Live preview updates: viewer count and chat, every 3 seconds.
 window.setInterval(function () {
   if (!live) { return; }
   liveTick++;
   viewers = 128 + ((liveTick * 7) % 53);
-  viewerCountEl.textContent = viewers + " watching (simulated)";
+  viewerCountEl.textContent = viewers + " watching";
   var line = LIVE_CHAT_LINES[chatIndex % LIVE_CHAT_LINES.length];
   chatIndex++;
   var p = document.createElement("p");
@@ -337,6 +459,7 @@ window.setInterval(function () {
 }, 3000);
 renderTrending();
 renderHistory();
+renderWatchLater();
 renderFeed();
 drawFrame();
 tick();

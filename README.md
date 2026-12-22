@@ -2,7 +2,7 @@
 
 **Price: US$49 one-off**
 
-**Open source under the MIT licence** — see `LICENSE` and `OPEN_NETWORK.md`. Buyers can use, change, and share their own version, keeping the copyright and licence notice in place.
+**Copyright © 2026 Joel Xgo / Xgo — All Rights Reserved. See LICENSE.**
 
 A simple video-site starter template, in the style of YouTube — an original template, not YouTube, and not a copy of YouTube's code or branding.
 
@@ -34,7 +34,7 @@ The demo loads instantly in a browser because it is **one small file, with no ex
 
 ## Setup — 5 steps
 
-1. Download and unzip `garland-video.zip`.
+1. Download and unzip `xgo-video.zip`.
 2. Open `video.html` in any modern browser — no install, no server, no account.
 3. Click a video card to select it, then press **Play** to start the demo animation.
 4. Try search, the playlist filter, Like / Subscribe, and posting a demo comment.

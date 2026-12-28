@@ -2,7 +2,7 @@
 
 **Price: US$49 one-off**
 
-**Copyright © 2026 Joel Xgo / Xgo — All Rights Reserved. See LICENSE.**
+**Open source under the MIT licence** — see `LICENSE` and `OPEN_NETWORK.md`. Buyers can use, change, and share their own version, keeping the copyright and licence notice in place.
 
 A simple video-site starter template, in the style of YouTube — an original template, not YouTube, and not a copy of YouTube's code or branding.
 
@@ -34,7 +34,7 @@ The demo loads instantly in a browser because it is **one small file, with no ex
 
 ## Setup — 5 steps
 
-1. Download and unzip `xgo-video.zip`.
+1. Download and unzip `garland-video.zip`.
 2. Open `video.html` in any modern browser — no install, no server, no account.
 3. Click a video card to select it, then press **Play** to start the demo animation.
 4. Try search, the playlist filter, Like / Subscribe, and posting a demo comment.
@@ -99,3 +99,11 @@ No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro.
 Save videos to a Watch later list from the player controls ("＋ Watch later"), open them from the list, or remove them. Stored on the page only, cleared on close, never sent anywhere. Demo only — no real account, no sync.
 
 **API-ready — works offline as a demo now, connect your own API key to go live.** See `API.md` for the correct API, endpoint, and what you need to supply. No keys are included.
+
+
+## New specifications v1000.0 (28 Dec 2026)
+- Phone-first responsive, dark terminal professional, left-hand scrolling icon rail, every button works.
+- Honest demo/starter limits stated in-app; local/offline-first and privacy where relevant.
+- How to use: open the main HTML file, use the left rail to jump to top / specifications / limits, follow the in-app steps.
+- Guide picture (`guide.png`) and promo video (`promo.mp4`) live in the GitHub package where published.
+- © Joel Garland / Xgo — All Rights Reserved. Ask first before coding: open an issue, pull request only, at least 1 approval, moelzy merges.

@@ -107,3 +107,10 @@ Save videos to a Watch later list from the player controls ("＋ Watch later"), 
 - How to use: open the main HTML file, use the left rail to jump to top / specifications / limits, follow the in-app steps.
 - Guide picture (`guide.png`) and promo video (`promo.mp4`) live in the GitHub package where published.
 - © Joel Garland / Xgo — All Rights Reserved. Ask first before coding: open an issue, pull request only, at least 1 approval, moelzy merges.
+
+
+## New style + player fix (28 Dec 2026)
+- Fixed the tall black empty player on phones: 16:9 demo poster with a big Play button, bright sunrise canvas animation, progress bar — tap poster or Play, Pause brings the poster back. Sample animation only, no real video files/catalogue.
+- Big transparent 3D realistic icon behind the title writing (AI-generated illustration, embedded so previews show it; `icon.webp` in package), spacey 3D icon-rail buttons, smaller clearer font.
+- Labelled picture diagram in Help: Pick a video → Press Play → Like / comment → Watch later, to help people understand (educational).
+- Live: https://mrj101-dotcom.github.io/Xgo-Video/

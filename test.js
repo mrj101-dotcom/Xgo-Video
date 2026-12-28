@@ -6,4 +6,5 @@ ok(h.includes('xgo-rail'),'icon rail');ok(/Honest limits/i.test(h),'honest limit
 ok(/moelzy merges/i.test(h),'permission rules');ok(!/lorem ipsum/i.test(h),'no placeholder');
 const r=fs.existsSync(path.join(__dirname,'README.md'))?fs.readFileSync(path.join(__dirname,'README.md'),'utf8'):'';
 ok(r.includes('New specifications v1000.0'),'readme specs');ok(/ask first/i.test(r),'readme ask-first');
+ok(h.includes('id="poster"'),'demo poster');ok(h.includes('aspect-ratio:16/9'),'16:9 player');ok(!h.includes('height: 360px'),'no tall black canvas');ok(h.includes('xgo-watermark'),'watermark photo behind writing');ok(h.includes('data:image/webp;base64,'),'embedded icon');ok(h.includes('How it works — picture guide'),'picture diagram');ok(h.includes('Pick a video')&&h.includes('Watch later'),'diagram steps');ok(h.includes('startPlaying'),'poster play wiring');ok(fs.existsSync(path.join(__dirname,'icon.webp')),'icon file');ok(r.includes('player fix'),'readme player fix');
 console.log(`\n${pass}/${pass+fail} tests passed`);process.exit(fail?1:0);

@@ -1,6 +1,6 @@
 # Xgo Video — YouTube Clone Starter
 
-**Price: US$49 one-off**
+**Price: US$49 subscription**
 
 **Open source under the MIT licence** — see `LICENSE` and `OPEN_NETWORK.md`. Buyers can use, change, and share their own version, keeping the copyright and licence notice in place.
 
@@ -30,7 +30,7 @@ The demo loads instantly in a browser because it is **one small file, with no ex
 - It includes **no YouTube videos, no copyrighted videos, and no video files at all** — all 20 videos are made-up titles.
 - It has **no streaming catalogue, no recommendations engine, no creator accounts, and no real uploads**.
 - The LIVE mode is **simulated only** — no real streaming, no real viewers, no real chat. See `LIVE_STREAMING.md`.
-- It does **not** beat YouTube on catalogue size, streaming quality, or scale. Its honest advantage is: simple, one file, yours to keep and edit, no account, no subscription, no ads, US$49 once.
+- It does **not** beat YouTube on catalogue size, streaming quality, or scale. Its honest advantage is: simple, one file, yours to keep and edit, no account, subscription only, no ads, US$49 once.
 
 ## Setup — 5 steps
 
@@ -77,7 +77,7 @@ No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro.
 
 **What this product does with it:** Optional upgrade: ask Gemini to draft a title, description, or tags for one of your own videos. Gemini does not supply videos — the site still shows your own content and demo videos.
 
-**Honest limits:** This product does not beat Gemini on raw capability, model size, or scale — Gemini is Google's model, and this starter simply gives you a simple way to use it. Gemini needs internet, your own key, and Google's usage terms (which may include charges). The product still works fully offline without Gemini. Gemini can get things wrong, so check its answers before acting on them. What Xgo offers instead is honest and simple: a one-off price, no subscription, no account needed, and a starter made to help people.
+**Honest limits:** This product does not beat Gemini on raw capability, model size, or scale — Gemini is Google's model, and this starter simply gives you a simple way to use it. Gemini needs internet, your own key, and Google's usage terms (which may include charges). The product still works fully offline without Gemini. Gemini can get things wrong, so check its answers before acting on them. What Xgo offers instead is honest and simple: a subscription price, subscription only, no account needed, and a starter made to help people.
 
 ## What's new in v1.3.2 (Dec 2026)
 
@@ -114,3 +114,12 @@ Save videos to a Watch later list from the player controls ("＋ Watch later"), 
 - Big transparent 3D realistic icon behind the title writing (AI-generated illustration, embedded so previews show it; `icon.webp` in package), spacey 3D icon-rail buttons, smaller clearer font.
 - Labelled picture diagram in Help: Pick a video → Press Play → Like / comment → Watch later, to help people understand (educational).
 - Live: https://mrj101-dotcom.github.io/Xgo-Video/
+
+## 👑 Subscribe — A$20/month (Stripe or PayPal, subscription only)
+
+- **Subscribe with Stripe — A$20/month:** live now — [subscribe safely on Stripe](https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00) (pay only on Stripe checkout).
+- **Subscribe with PayPal — A$20/month:** checkout being set up by the owner (not live yet, no payment taken here).
+- Subscription only — no one-off purchase. Software package + app included; cancel any time with Stripe (or PayPal once live).
+- Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
+- PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
+
